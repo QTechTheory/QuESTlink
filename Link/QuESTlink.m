@@ -3065,6 +3065,7 @@ Unlike UNonNorm, the given matrix is not internally treated as a unitary matrix.
         getAnalGateTargets[R[_, Subscript[_, t_]]] := {t}
         getAnalGateTargets[R[_, paulis_Times]] := getAnalGateTargets /@ List @@ paulis // Flatten // Reverse
         getAnalGateTargets[Subscript[C, __][g_]] := getAnalGateTargets[g]
+        getAnalGateTargets[Subscript[Rz, t__][__]] := Reverse @ {t}
         getAnalGateTargets[Subscript[_, t__]] := {t}
         getAnalGateTargets[Subscript[_, t__][_]] := {t}
         
