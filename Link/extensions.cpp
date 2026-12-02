@@ -448,8 +448,10 @@ void extension_calcExpecPauliProdsFromClassicalShadow(
     std::string errMsg = "";
     
     // parallel validate the Pauli products, in time O(numProds*prodSize) << O(numProds*numQb)
-    unsigned long long k, numTotalPaulis;
+    long long k;
+    unsigned long long numTotalPaulis;
     numTotalPaulis = pauliIndOffset[numProds-1] + numPaulisPerProd[numProds-1];
+ 
 # ifdef _OPENMP
 # pragma omp parallel \
     default  (none) \
@@ -460,7 +462,7 @@ void extension_calcExpecPauliProdsFromClassicalShadow(
 # ifdef _OPENMP
 # pragma omp for schedule (static)
 # endif
-        for (k=0; k<numTotalPaulis; k++) {
+        for (k=0LL; k<static_cast<long long>(numTotalPaulis); k++) {
             
             if (invalid)
                 continue;
@@ -485,7 +487,7 @@ void extension_calcExpecPauliProdsFromClassicalShadow(
         throw QuESTException("", errMsg);
     
     // parallel validate the shadow sample bases and outcomes, in time O(numSamples*numQb)
-    unsigned long long numTotalSampVals = numSamples * numQb;
+    unsigned long long numTotalSampVals = static_cast<unsigned long long>(numSamples) * numQb;
     invalid = false;
 # ifdef _OPENMP
 # pragma omp parallel \
@@ -497,7 +499,7 @@ void extension_calcExpecPauliProdsFromClassicalShadow(
 # ifdef _OPENMP
 # pragma omp for schedule (static)
 # endif
-        for (k=0; k<numTotalSampVals; k++) {
+        for (k=0LL; k<static_cast<long long>(numTotalSampVals); k++) {
             
             if (invalid)
                 continue;

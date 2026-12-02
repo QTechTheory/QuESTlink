@@ -95,7 +95,7 @@ You can now open Mathematica and run
 SetDirectory["path/to/QuESTlink/"]
 
 Import["Link/QuESTlink.m"]
-CreateLocalQuESTEnv["quest_link.exe"]
+CreateLocalQuESTEnv["quest_link"]
 ```
 and use all facilities of QuEST.
 
